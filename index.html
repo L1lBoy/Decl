@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#04050a">
+
+<title>Juste comme ça… — Pour Mia ✦</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap');
+
+/* =========================================================
+   TOKENS
+========================================================= */
+
+:root {
+    --black: #04050a;
+    --deep: #0a0e1c;
+    --deep-2: #0d1326;
+
+    --accent: #86b4ff;
+    --accent-soft: #b4cdff;
+    --accent-dim: #2c3f68;
+
+    --white: #f2f5ff;
+    --grey: #8891a6;
+    --grey-dim: #565f74;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+}
+
+::selection {
+    background: rgba(134, 180, 255, 0.25);
+    color: var(--white);
+}
+
+:focus-visible {
+    outline: 1px solid var(--accent-soft);
+    outline-offset: 4px;
+}
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -6;
+    background:
+        radial-gradient(circle at 50% 40%, rgba(40, 78, 148, 0.18), transparent 40%),
+        radial-gradient(circle at 15% 85%, rgba(30, 66, 128, 0.10), transparent 32%),
+        radial-gradient(circle at 85% 15%, rgba(30, 66, 128, 0.08), transparent 28%),
+        var(--black);
+    transition: transform 0.2s ease-out;
+}
+
+.noise {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+/* =========================================================
+   CONSTELLATION — signature moment
+   des étoiles qui se relient près du curseur,
+   comme se perdre dans un ciel
+========================================================= */
+
+#sky {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    display: block;
+}
+
+/* =========================================================
+   INTRO
+========================================================= */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        radial-gradient(circle, rgba(20, 51, 100, 0.16), transparent 45%),
+        var(--black);
+
+    transition: opacity 1.4s ease, visibility 1.4s ease;
+}
+
+#intro.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-content {
+    text-align: center;
+    padding: 30px;
+}
+
+.eyebrow {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 16px;
+    letter-spacing: 0.5px;
+    color: var(--grey);
+
+    opacity: 0;
+    animation: appear 2s ease forwards;
+}
+
+.intro-title {
+    margin-top: 18px;
+    font-size: clamp(44px, 9vw, 88px);
+    font-weight: 300;
+    letter-spacing: 1px;
+
+    opacity: 0;
+    animation: appear 2s ease 0.7s forwards;
+}
+
+.intro-title span {
+    color: var(--accent-soft);
+    font-style: italic;
+}
+
+.enter {
+    margin-top: 55px;
+
+    background: transparent;
+    border: 1px solid rgba(134, 180, 255, 0.35);
+    color: var(--white);
+
+    padding: 14px 36px;
+
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 400;
+
+    cursor: pointer;
+    border-radius: 999px;
+
+    opacity: 0;
+    animation: appear 2s ease 1.4s forwards;
+
+    transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+
+.enter:hover {
+    background: rgba(134, 180, 255, 0.08);
+    border-color: var(--accent);
+    box-shadow: 0 0 30px rgba(134, 180, 255, 0.14);
+    transform: translateY(-2px);
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+main {
+    opacity: 0;
+    transition: opacity 1.8s ease;
+    position: relative;
+}
+
+main.visible {
+    opacity: 1;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 25px;
+    position: relative;
+}
+
+.hero-date {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 17px;
+    color: var(--grey);
+    margin-bottom: 26px;
+}
+
+.hero h1 {
+    font-size: clamp(50px, 10vw, 100px);
+    font-weight: 300;
+    line-height: 0.98;
+}
+
+.hero h1 span {
+    color: var(--accent-soft);
+    font-style: italic;
+}
+
+.hero-subtitle {
+    margin-top: 28px;
+    max-width: 480px;
+    color: var(--grey);
+    font-size: 19px;
+    font-weight: 300;
+    line-height: 1.7;
+    font-style: italic;
+}
+
+.scroll {
+    position: absolute;
+    bottom: 35px;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--grey-dim);
+    animation: breathe 3s infinite ease-in-out;
+}
+
+.scroll::after {
+    content: '';
+    display: block;
+    width: 1px;
+    height: 40px;
+    margin: 13px auto 0;
+    background: linear-gradient(to bottom, var(--accent), transparent);
+}
+
+@keyframes breathe {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.9; }
+}
+
+/* =========================================================
+   POEM
+========================================================= */
+
+.poem {
+    max-width: 700px;
+    margin: auto;
+    padding: 120px 30px 180px;
+    position: relative;
+}
+
+.chapter {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    margin-bottom: 60px;
+}
+
+.chapter.center {
+    align-items: center;
+    text-align: center;
+}
+
+.chapter p {
+    font-size: clamp(22px, 3vw, 30px);
+    font-weight: 300;
+    line-height: 1.75;
+    color: #dbe2f0;
+    margin-bottom: 18px;
+    max-width: 34ch;
+}
+
+.chapter.center p {
+    max-width: 30ch;
+}
+
+.chapter p.muted {
+    color: #7f899c;
+    font-size: clamp(18px, 2.4vw, 23px);
+    font-style: italic;
+}
+
+.chapter p.emphasis {
+    color: var(--accent-soft);
+    font-size: clamp(30px, 5vw, 50px);
+    font-style: italic;
+    margin-top: 30px;
+}
+
+.chapter p.big {
+    font-size: clamp(42px, 8vw, 76px);
+    color: var(--white);
+    line-height: 1.1;
+    max-width: none;
+}
+
+.chapter p.big span {
+    color: var(--accent-soft);
+    font-style: italic;
+}
+
+.lost {
+    margin-top: 40px;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px !important;
+    letter-spacing: 2px;
+    color: var(--grey-dim) !important;
+    font-style: normal;
+}
+
+/* petite étoile qui accompagne certains vers */
+.mark {
+    color: var(--accent-dim);
+    font-size: 0.7em;
+    vertical-align: middle;
+    margin: 0 2px;
+}
+
+/* =========================================================
+   DIVIDERS
+========================================================= */
+
+.divider {
+    width: 1px;
+    height: 70px;
+    background: linear-gradient(to bottom, transparent, rgba(134, 180, 255, 0.5), transparent);
+    margin: 60px auto;
+    position: relative;
+}
+
+.divider::before {
+    content: '✦';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 9px;
+    color: var(--accent-dim);
+    background: var(--black);
+    padding: 4px;
+}
+
+/* =========================================================
+   END
+========================================================= */
+
+.ending {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 30px;
+}
+
+.ending-inner {
+    max-width: 680px;
+}
+
+.ending-small {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 18px;
+    color: var(--grey);
+    margin-bottom: 46px;
+}
+
+.ending h2 {
+    font-size: clamp(30px, 5.5vw, 56px);
+    font-weight: 300;
+    line-height: 1.45;
+}
+
+.ending h2 span {
+    color: var(--accent-soft);
+    font-style: italic;
+}
+
+.final-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent-soft);
+    border-radius: 50%;
+    margin: 55px auto;
+    box-shadow: 0 0 12px rgba(134, 180, 255, 0.9), 0 0 40px rgba(134, 180, 255, 0.3);
+}
+
+.signature {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 15px;
+    color: var(--grey-dim);
+    margin-bottom: 40px;
+}
+
+.restart {
+    border: none;
+    background: transparent;
+    font-family: 'Jost', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--grey-dim);
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.restart:hover {
+    color: var(--accent-soft);
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+    .hero-subtitle { font-size: 17px; }
+    .poem { padding: 90px 22px 130px; }
+    .chapter { min-height: 60vh; }
+    .chapter p { line-height: 1.6; max-width: none; }
+    .scroll { bottom: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+
+
+<body>
+
+<div class="background"></div>
+<div class="noise"></div>
+
+<canvas id="sky"></canvas>
+
+
+<!-- INTRO -->
+
+<section id="intro">
+    <div class="intro-content">
+        <div class="eyebrow">quelque chose pour toi</div>
+        <h1 class="intro-title">Pour <span>Mia</span>.</h1>
+        <button class="enter" onclick="enterSite()">Entrer</button>
+    </div>
+</section>
+
+
+<!-- MAIN -->
+
+<main id="main">
+
+    <section class="hero">
+        <div class="hero-date">juste comme ça</div>
+        <h1>J'ai pensé<br><span>à toi.</span></h1>
+        <p class="hero-subtitle">
+            Et je me suis dit que certaines choses
+            étaient peut-être plus belles lorsqu'on
+            prenait le temps de les écrire.
+        </p>
+        <div class="scroll">fais défiler</div>
+    </section>
+
+
+    <section class="poem">
+
+        <div class="chapter">
+            <p>Le premier jour, je t'ai regardée,</p>
+            <p>et je crois que dans tes yeux,<br>je me suis perdu.</p>
+            <p class="lost">une première fois… j'ai perdu.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="chapter">
+            <p>Ensuite est venue la fois<br>où j'ai vu ton sourire.</p>
+            <p>Et encore une fois…</p>
+            <p class="emphasis">j'ai perdu.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="chapter">
+            <p>J'ai ensuite appris à te connaître.</p>
+            <p>À rentrer dans tes délires,<br>à partager un peu de tes joies<br>comme de tes peines.</p>
+            <p class="lost">et une fois de plus… j'ai perdu.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="chapter center">
+            <p class="muted">Si je devais simplifier tout ça,<br>les mots qui me viennent seraient peut-être…</p>
+            <p class="big">Je <span>t'aime.</span></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="chapter">
+            <p>Mais pas ces mots qui disent<br>simplement « je t'aime ».</p>
+            <p>Je parle de ceux qui veulent<br>vraiment dire quelque chose.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="chapter">
+            <p>J'adore ton sourire.</p>
+            <p>J'aime quand, dans tes yeux,<br>je me perds<br>et que le temps s'arrête.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="chapter">
+            <p>Mais encore une fois,</p>
+            <p>j'adore te voir sourire,<br>à tel point que certains de tes sourires<br>restent encore gravés dans mes souvenirs.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="chapter center">
+            <p class="muted">Peut-être que c'est ça, finalement…</p>
+            <p class="emphasis">aimer quelqu'un.</p>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="chapter">
+            <p>C'est perdre un petit morceau de soi<br>chaque fois qu'on découvre<br>quelque chose de nouveau chez elle.</p>
+        </div>
+
+    </section>
+
+
+    <section class="ending">
+        <div class="ending-inner">
+
+            <div class="ending-small">alors oui…</div>
+
+            <h2>
+                Le premier jour, je me suis perdu <span>dans tes yeux.</span>
+                <br><br>
+                Puis dans ton sourire.
+                <br><br>
+                Puis dans ta personnalité.
+                <br><br>
+                Et maintenant…
+                <br>
+                je ne cherche même plus <span>à me retrouver.</span>
+            </h2>
+
+            <div class="final-dot"></div>
+
+            <div class="signature">🤍</div>
+
+            <button class="restart" onclick="restartSite()">↻ recommencer</button>
+
+        </div>
+    </section>
+
+</main>
+
+
+<script>
+
+/* =========================================================
+   CONSTELLATION — étoiles qui se relient près du curseur
+========================================================= */
+
+const canvas = document.getElementById('sky');
+const ctx = canvas.getContext('2d');
+let w, h, stars = [];
+const mouse = { x: -9999, y: -9999 };
+
+function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = document.documentElement.scrollHeight;
+    canvas.style.width = w + 'px';
+    canvas.style.height = h + 'px';
+}
+
+function initStars() {
+    const count = Math.floor((w * h) / 22000);
+    stars = Array.from({ length: count }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.3 + 0.3,
+        baseAlpha: Math.random() * 0.5 + 0.15,
+        phase: Math.random() * Math.PI * 2,
+        driftY: Math.random() * 0.06 + 0.02
+    }));
+}
+
+let scrollY = window.scrollY;
+window.addEventListener('scroll', () => { scrollY = window.scrollY; }, { passive: true });
+
+function draw(t) {
+    ctx.clearRect(0, 0, w, h);
+
+    const viewTop = scrollY;
+    const viewBottom = scrollY + window.innerHeight;
+    const linkDist = 130;
+    const my = mouse.y + scrollY;
+
+    for (const s of stars) {
+        if (s.y < viewTop - 100 || s.y > viewBottom + 100) continue;
+
+        const twinkle = 0.5 + 0.5 * Math.sin(t * 0.0006 + s.phase);
+        const dx = s.x - mouse.x;
+        const dy = s.y - my;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        const near = Math.max(0, 1 - dist / 220);
+
+        const alpha = Math.min(1, s.baseAlpha * twinkle + near * 0.6);
+        const radius = s.r + near * 1.4;
+
+        ctx.beginPath();
+        ctx.arc(s.x, s.y - viewTop, radius, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(180, 205, 255, ${alpha})`;
+        ctx.fill();
+    }
+
+    /* lignes de constellation près du curseur, comme se perdre dans un ciel */
+    const nearby = stars.filter(s => {
+        if (s.y < viewTop - 50 || s.y > viewBottom + 50) return false;
+        const dx = s.x - mouse.x;
+        const dy = s.y - my;
+        return Math.sqrt(dx * dx + dy * dy) < linkDist;
+    });
+
+    for (let i = 0; i < nearby.length; i++) {
+        for (let j = i + 1; j < nearby.length; j++) {
+            const a = nearby[i], b = nearby[j];
+            const dx = a.x - b.x, dy = a.y - b.y;
+            const d = Math.sqrt(dx * dx + dy * dy);
+            if (d < linkDist) {
+                ctx.beginPath();
+                ctx.moveTo(a.x, a.y - viewTop);
+                ctx.lineTo(b.x, b.y - viewTop);
+                ctx.strokeStyle = `rgba(134, 180, 255, ${0.22 * (1 - d / linkDist)})`;
+                ctx.lineWidth = 0.6;
+                ctx.stroke();
+            }
+        }
+    }
+
+    requestAnimationFrame(draw);
+}
+
+window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+});
+window.addEventListener('mouseleave', () => {
+    mouse.x = -9999;
+    mouse.y = -9999;
+});
+window.addEventListener('touchmove', (e) => {
+    if (e.touches[0]) {
+        mouse.x = e.touches[0].clientX;
+        mouse.y = e.touches[0].clientY;
+    }
+}, { passive: true });
+
+window.addEventListener('resize', () => { resize(); initStars(); });
+
+resize();
+initStars();
+requestAnimationFrame(draw);
+
+
+/* =========================================================
+   ENTER SITE
+========================================================= */
+
+function enterSite() {
+    const intro = document.getElementById('intro');
+    const main = document.getElementById('main');
+    intro.classList.add('hidden');
+    setTimeout(() => { main.classList.add('visible'); }, 700);
+}
+
+
+/* =========================================================
+   RESTART
+========================================================= */
+
+function restartSite() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    setTimeout(() => {
+        const intro = document.getElementById('intro');
+        const main = document.getElementById('main');
+        intro.classList.remove('hidden');
+        main.classList.remove('visible');
+    }, 700);
+}
+
+
+/* =========================================================
+   SUBTLE MOUSE PARALLAX ON BACKGROUND
+========================================================= */
+
+document.addEventListener('mousemove', (event) => {
+    const x = (event.clientX / window.innerWidth - 0.5);
+    const y = (event.clientY / window.innerHeight - 0.5);
+    document.querySelector('.background').style.transform = `translate(${x * 8}px, ${y * 8}px)`;
+});
+
+</script>
+
+</body>
+</html>
